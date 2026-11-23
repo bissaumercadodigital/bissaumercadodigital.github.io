@@ -994,6 +994,10 @@
                 return;
             }
 
+            // [SAFARI] Abre a janela já no toque, antes de qualquer espera,
+            // para o Safari não bloquear o link do WhatsApp
+            const waWin = window.open('', '_blank');
+
             const btnWA = document.getElementById('btnBuyWA');
             setLoading(btnWA, true);
 
@@ -1048,7 +1052,13 @@
             text += `Aguardando confirmação para pagamento.`;
 
             const waUrl = `https://wa.me/245955288370?text=${encodeURIComponent(text)}`;
-            window.open(waUrl, '_blank');
+
+            // [SAFARI] Preenche a janela aberta; se foi bloqueada, abre na mesma aba
+            if (waWin) {
+                waWin.location.href = waUrl;
+            } else {
+                window.location.href = waUrl;
+            }
 
             setLoading(btnWA, false);
         };
